@@ -2,3 +2,6 @@
 .godot/
 /android/
 .vscode/
+
+# Third-party assets
+/Assets/3/
