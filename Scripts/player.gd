@@ -14,26 +14,28 @@ var is_sprinting : bool = false
 func _physics_process(delta: float) -> void:
 	
 	var input_vector = Input.get_axis("left","right")
-	
-	if input_vector:
 
-		if Input.is_action_just_pressed("sprint") and stamina > 50:
+	if Input.is_action_just_pressed("sprint") and stamina > 50 and is_on_floor():
 			is_sprinting = true
 			
-		if Input.is_action_just_released("sprint") or stamina <= 0:
+	if Input.is_action_just_released("sprint") or stamina <= 0:
 			is_sprinting = false
-		
-		if is_sprinting:
-			SPEED = 350.0
+	
+	if is_sprinting:
+		SPEED = 350.0
+		if input_vector:
 			stamina -= stamina_drain * delta
-			if is_on_floor():
-				anim.play("run")
-		else:
-			SPEED = 225.0
-			stamina += stamina_regen * delta
-			if is_on_floor():
-				anim.play("walk")
-				
+
+		if is_on_floor():
+			anim.play("run")
+
+	else:
+		SPEED = 225.0
+		stamina += stamina_regen * delta
+		if is_on_floor():
+			anim.play("walk")
+
+	if input_vector:
 
 		velocity.x = input_vector * SPEED
 	
@@ -46,8 +48,8 @@ func _physics_process(delta: float) -> void:
 			
 			
 	else:
-		velocity.x = move_toward(velocity.x ,0, SPEED) 
 		if is_on_floor():
+			velocity.x = move_toward(velocity.x ,0, SPEED) 
 			anim.play("idle")
 		stamina += stamina_regen * delta
 
