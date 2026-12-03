@@ -184,20 +184,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_apsbx"]
-radius = 11.0
-height = 40.0
+radius = 7.0
+height = 26.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1805272081]
 script = ExtResource("1_v0iea")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711866888]
-position = Vector2(4.4146366, -32.41463)
-scale = Vector2(1.6469222, 1.6469225)
+position = Vector2(3.4146347, -22.414629)
+scale = Vector2(1.1231126, 1.1231128)
 sprite_frames = SubResource("SpriteFrames_wlarf")
 animation = &"run"
 autoplay = "idle"
 frame_progress = 0.87480974
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=817384924]
-position = Vector2(-1, -20)
+position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_apsbx")
