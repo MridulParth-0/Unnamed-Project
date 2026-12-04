@@ -116,8 +116,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if not was_on_floor and is_on_floor():
-		if fall_velocity > 700:
-			var damage = (fall_velocity - 700) * 0.7
+		if fall_velocity > 500.0:
+			var damage = (fall_velocity - 500.0) * 0.7
 			take_damage(damage)
 		fall_velocity = 0.0
 
@@ -150,13 +150,15 @@ func take_damage(amount: float):
 		return
 	is_hurt = true
 	anim.play("damage")
+
 	var regen_time: float = 3
 
-	while health < max_health and not has_died and not is_hurt:
+	while health < max_health and not has_died:
 		await get_tree().create_timer(regen_time).timeout
+		if is_hurt:
+			continue
 		health = minf(health + health_regen, max_health)
 		regen_time += 0.5
-
 
 func die():
 	if has_died:

@@ -96,6 +96,14 @@ region = Rect2(0, 0, 41, 42)
 atlas = ExtResource("2_vgqql")
 region = Rect2(41, 0, 41, 42)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yrdb"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(84, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue0p1"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(126, 0, 42, 42)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_83xs0"]
 atlas = ExtResource("3_3smsa")
 region = Rect2(0, 0, 42, 42)
@@ -421,10 +429,16 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8erm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yrdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue0p1")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 4.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -667,17 +681,16 @@ animations = [{
 radius = 7.0
 height = 26.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1805272081]
+[node name="Player" type="CharacterBody2D" unique_id=1805272081 groups=["player"]]
 script = ExtResource("1_v0iea")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711866888]
 position = Vector2(5.4146347, -23.414629)
 scale = Vector2(1.1231126, 1.1231128)
 sprite_frames = SubResource("SpriteFrames_wlarf")
-animation = &"die"
+animation = &"idle"
 autoplay = "idle"
-frame = 7
-frame_progress = 1.0
+frame_progress = 0.871892
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=817384924]
 position = Vector2(0, -13)
