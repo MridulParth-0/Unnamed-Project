@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
-@onready var stamina_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
+
+@onready var stamina_bar: ProgressBar = $"../CanvasLayer/Stamina"
+@onready var health_bar: ProgressBar = $"../CanvasLayer/Health"
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var max_health: float = 100.0
 var health: float = 100
+var health_regen = 10
 
 var stamina: float = 100.0
 var stamina_drain: float = 20
@@ -16,14 +19,18 @@ var sprint_speed: float = 275.0
 var walk_speed: float = 175.0
 var SPEED: float = 150.0
 const JUMP: float = 275.0
+var fall_velocity: float = 0.0
 
 var is_sprinting: bool = false
 var is_attacking: bool = false
 var has_died: bool = false
+var is_hurt: bool = false
 
 func _physics_process(delta: float) -> void:
 	if has_died:
 		return
+	
+	var was_on_floor = is_on_floor()
 
 	var input_vector = Input.get_axis("left", "right")
 
@@ -47,9 +54,6 @@ func _physics_process(delta: float) -> void:
 	#Basic mechanics
 
 	if input_vector:
-		if not is_on_floor():
-			SPEED = SPEED * 0.85
-
 		velocity.x = input_vector * SPEED
 	
 		if input_vector > 0:
@@ -76,32 +80,47 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-		
+	# Progress bars
 	stamina = clampf(stamina, 0.0, 100.0)
 	stamina_bar.value = stamina
-	var progress = stamina / 100
-	var fill = stamina_bar.get_theme_stylebox("fill")
-	fill.bg_color = Color.RED.lerp(Color.GREEN, progress)
+	var stamina_progress = stamina / 100.0
+	var stamina_fill = stamina_bar.get_theme_stylebox("fill")
+	stamina_fill.bg_color = Color.RED.lerp(Color.GREEN, stamina_progress)
+
+	health = clampf(health, 0.0, max_health)
+	health_bar.value = health
+	var health_progress = health / max_health
+	var health_fill = health_bar.get_theme_stylebox("fill")
+	health_fill.bg_color = Color.RED.lerp(Color.GREEN, health_progress)
 
 	# Animation handling:
 
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and not is_attacking and not is_hurt:
 		attack_once(input_vector)
 		
-	if not has_died:
-		if not is_attacking:
-			if not is_on_floor():
-				anim.play("jump")
-			elif input_vector:
-				if is_sprinting:
-					anim.play("run")
-				else:
-					anim.play("walk")
-			else:
-				anim.play("idle")
 
-	move_and_slide()
+	if not is_attacking and not is_hurt:
+		if not is_on_floor():
+			anim.play("jump")
+		elif input_vector:
+			if is_sprinting:
+				anim.play("run")
+			else:
+				anim.play("walk")
+		else:
+			anim.play("idle")
+
+	if not is_on_floor():
+		fall_velocity = maxf(fall_velocity, velocity.y)
 		
+	move_and_slide()
+
+	if not was_on_floor and is_on_floor():
+		if fall_velocity > 700:
+			var damage = (fall_velocity - 700) * 0.6
+			take_damage(damage)
+		fall_velocity = 0.0
+
 func attack_once(input_vector):
 	is_attacking = true
 
@@ -128,6 +147,16 @@ func take_damage(amount: float):
 
 	if health <= 0:
 		die()
+		return
+	is_hurt = true
+	anim.play("damage")
+	var regen_time: float = 3
+
+	while health < max_health and not has_died:
+		await get_tree().create_timer(regen_time).timeout
+		health = minf(health + health_regen, max_health)
+		regen_time += 0.5
+
 
 func die():
 	if has_died:
@@ -142,9 +171,9 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		anim.hide()
 		await get_tree().create_timer(1.5).timeout
 		get_tree().reload_current_scene()
+	if anim.animation == "damage":
+		is_hurt = false
 		
 
 func _ready() -> void:
 	anim.show()
-	await get_tree().create_timer(3).timeout
-	die()
