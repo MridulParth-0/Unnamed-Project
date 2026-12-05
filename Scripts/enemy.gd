@@ -7,7 +7,7 @@ var player : Node2D = null
 
 var speed : float = 120.0
 var attack_damage : float = 15.0
-var attack_range: float = 35
+var attack_range: float = 20.0
 var can_attack: bool = false
 
 func _ready():

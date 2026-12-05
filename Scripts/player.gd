@@ -18,7 +18,7 @@ var air_drag: float = 5.0 # when not input_vector
 var sprint_speed: float = 275.0
 var walk_speed: float = 175.0
 var SPEED: float = 150.0
-const JUMP: float = 275.0
+const JUMP: float = 285.0
 var fall_velocity: float = 0.0
 
 var is_sprinting: bool = false
@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			is_sprinting = false
 	
 	if is_sprinting:
-		SPEED = sprint_speed
+		SPEED = move_toward(SPEED,sprint_speed,5)
 		if input_vector:
 			stamina -= stamina_drain * delta
 
@@ -117,7 +117,7 @@ func _physics_process(delta: float) -> void:
 
 	if not was_on_floor and is_on_floor():
 		if fall_velocity > 500.0:
-			var damage = (fall_velocity - 500.0) * 0.7
+			var damage = (fall_velocity - 500.0) * 0.4
 			take_damage(damage)
 		fall_velocity = 0.0
 
@@ -146,6 +146,7 @@ func take_damage(amount: float):
 	health = clampf(health, 0.0, max_health)
 
 	if health <= 0:
+		health_bar.value = 0
 		die()
 		return
 	is_hurt = true
@@ -171,7 +172,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		is_attacking = false
 	if anim.animation == "die":
 		anim.hide()
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.0).timeout
 		get_tree().reload_current_scene()
 	if anim.animation == "damage":
 		is_hurt = false
