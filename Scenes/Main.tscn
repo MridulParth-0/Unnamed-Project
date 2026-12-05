@@ -1,12 +1,10 @@
 [gd_scene format=4 uid="uid://b3rb35v4pgbp8"]
 
 [ext_resource type="PackedScene" uid="uid://m7ak03ktd8t8" path="res://Scenes/player.tscn" id="1_idj7w"]
-[ext_resource type="PackedScene" uid="uid://n2idujxhkc2x" path="res://Scenes/killzone.tscn" id="2_kln2b"]
 [ext_resource type="Texture2D" uid="uid://11qtwo7qo57" path="res://Assets/terrain_tileset.png" id="3_kln2b"]
 [ext_resource type="PackedScene" uid="uid://dk6am3oqmot" path="res://Scenes/platform.tscn" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://ba1iqrp25r6uw" path="res://Scenes/enemy.tscn" id="5_pbw6q"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jea4y"]
+[ext_resource type="Script" uid="uid://4k8xu0svwyn4" path="res://Scripts/killzone.gd" id="5_v1gob"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apsbx"]
 bg_color = Color(0.19793722, 0.19793725, 0.19793713, 0.67058825)
@@ -232,6 +230,8 @@ _data = {
 &"move": SubResource("Animation_v1gob")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_apsbx"]
+
 [node name="Main" type="Node2D" unique_id=225807839]
 
 [node name="Player" parent="." unique_id=1805272081 instance=ExtResource("1_idj7w")]
@@ -242,13 +242,6 @@ floor_snap_length = 8.0
 zoom = Vector2(1.5, 1.5)
 limit_bottom = 600
 position_smoothing_enabled = true
-
-[node name="Killzone" parent="." unique_id=779191878 instance=ExtResource("2_kln2b")]
-position = Vector2(346, 877)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=15375450]
-position = Vector2(2, 69)
-shape = SubResource("WorldBoundaryShape2D_jea4y")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2006333630]
 
@@ -299,3 +292,12 @@ autoplay = &"move"
 
 [node name="Enemy" parent="." unique_id=30638127 instance=ExtResource("5_pbw6q")]
 position = Vector2(1649, 383)
+
+[node name="killzone" type="Area2D" parent="." unique_id=802807301]
+position = Vector2(756, 853)
+script = ExtResource("5_v1gob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1119373587]
+shape = SubResource("WorldBoundaryShape2D_apsbx")
+
+[connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]

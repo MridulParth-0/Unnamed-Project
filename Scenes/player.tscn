@@ -369,7 +369,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"damage",
-"speed": 9.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -681,6 +681,9 @@ animations = [{
 radius = 7.0
 height = 26.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4iuc"]
+size = Vector2(27.75, 15)
+
 [node name="Player" type="CharacterBody2D" unique_id=1805272081 groups=["player"]]
 script = ExtResource("1_v0iea")
 
@@ -688,12 +691,20 @@ script = ExtResource("1_v0iea")
 position = Vector2(5.4146347, -23.414629)
 scale = Vector2(1.1231126, 1.1231128)
 sprite_frames = SubResource("SpriteFrames_wlarf")
-animation = &"idle"
+animation = &"damage"
 autoplay = "idle"
-frame_progress = 0.871892
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=817384924]
 position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_apsbx")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=174155620]
+position = Vector2(21, -12)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1727952055]
+shape = SubResource("RectangleShape2D_h4iuc")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
