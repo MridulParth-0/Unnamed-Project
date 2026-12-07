@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://dk6am3oqmot" path="res://Scenes/platform.tscn" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://ba1iqrp25r6uw" path="res://Scenes/enemy.tscn" id="5_pbw6q"]
 [ext_resource type="Script" uid="uid://4k8xu0svwyn4" path="res://Scripts/killzone.gd" id="5_v1gob"]
+[ext_resource type="Texture2D" uid="uid://bnuwyaqicd2gp" path="res://Assets/Background/layer_1_sky.png" id="6_bmxlf"]
+[ext_resource type="Texture2D" uid="uid://bx5q5u6lr7ex1" path="res://Assets/Background/layer_2_far_mountains.png" id="7_4kpch"]
+[ext_resource type="PackedScene" uid="uid://dd6csk40747s3" path="res://Scenes/ui.tscn" id="9_vy5pj"]
+[ext_resource type="Texture2D" uid="uid://d2mar6him4o2o" path="res://Assets/Background/layer_5_fog.png" id="10_1p5hy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apsbx"]
 bg_color = Color(0.19793722, 0.19793725, 0.19793713, 0.67058825)
@@ -239,6 +243,7 @@ position = Vector2(331, 66)
 floor_snap_length = 8.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=577571982]
+position = Vector2(0, 2)
 zoom = Vector2(1.5, 1.5)
 limit_bottom = 600
 position_smoothing_enabled = true
@@ -299,5 +304,35 @@ script = ExtResource("5_v1gob")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1119373587]
 shape = SubResource("WorldBoundaryShape2D_apsbx")
+
+[node name="Background2" type="Node2D" parent="." unique_id=2071431799]
+visible = false
+z_index = -10
+position = Vector2(377, 52)
+
+[node name="sky" type="Parallax2D" parent="Background2" unique_id=1587040666]
+scroll_scale = Vector2(0, 0)
+
+[node name="Layer1Sky" type="Sprite2D" parent="Background2/sky" unique_id=1398643816]
+scale = Vector2(0.9072581, 0.9072581)
+texture = ExtResource("6_bmxlf")
+
+[node name="far_mountains" type="Parallax2D" parent="Background2" unique_id=1863912929]
+repeat_size = Vector2(892, 0)
+
+[node name="Layer2FarMountains" type="Sprite2D" parent="Background2/far_mountains" unique_id=423340529]
+texture = ExtResource("7_4kpch")
+
+[node name="fog" type="Parallax2D" parent="Background2" unique_id=856801214]
+repeat_size = Vector2(892, 0)
+autoscroll = Vector2(-8, 0)
+
+[node name="Layer5Fog" type="Sprite2D" parent="Background2/fog" unique_id=166577820]
+texture = ExtResource("10_1p5hy")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1183899045]
+process_mode = 3
+
+[node name="UI" parent="UI" unique_id=442513998 instance=ExtResource("9_vy5pj")]
 
 [connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
