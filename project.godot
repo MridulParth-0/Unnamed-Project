@@ -10,13 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Catdoes"
+config/name="Unnamed_project"
 run/main_scene="uid://b3rb35v4pgbp8"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

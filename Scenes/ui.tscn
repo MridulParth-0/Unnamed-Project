@@ -3,6 +3,8 @@
 [ext_resource type="FontFile" uid="uid://bt8gvi3nhadu3" path="res://Assets/ARCADECLASSIC.TTF" id="1_jxero"]
 [ext_resource type="Script" uid="uid://e1jogpmgsaak" path="res://Scripts/ui.gd" id="1_nf4gj"]
 [ext_resource type="Script" uid="uid://2gamf1l2048s" path="res://Scripts/v_box_container.gd" id="1_qdvrb"]
+[ext_resource type="AudioStream" uid="uid://buy2g3caoyboi" path="res://Assets/the_mountain-cozy-155575.mp3" id="4_2246s"]
+[ext_resource type="Script" uid="uid://b25itfoawvjuq" path="res://Scripts/music.gd" id="4_q7pk6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apsbx"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -12,6 +14,14 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh62h"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wlarf"]
+color = Color(1, 1, 1, 1)
+thickness = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_apsbx"]
+color = Color(0.4924482, 0.8028549, 0.99999994, 1)
+thickness = 5
 
 [node name="UI" type="Control" unique_id=442513998]
 layout_mode = 3
@@ -137,18 +147,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="hi" type="Label" parent="Options" unique_id=1417815452]
+[node name="music" type="HSlider" parent="Options" unique_id=798162616]
 layout_mode = 0
-offset_left = 135.0
-offset_top = 49.0
-offset_right = 255.0
-offset_bottom = 160.0
-theme_override_font_sizes/font_size = 61
-text = "hi"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 157.0
+offset_top = 31.0
+offset_right = 353.0
+offset_bottom = 70.0
+theme_override_constants/center_grabber = 1
+theme_override_constants/grabber_offset = 0
+theme_override_styles/slider = SubResource("StyleBoxLine_wlarf")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_apsbx")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_apsbx")
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("4_q7pk6")
+Audio_bus = "Music"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1622443447]
+stream = ExtResource("4_2246s")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="toggled" from="VBoxContainer/Options" to="." method="_on_options_toggled"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="Options/music" to="Options/music" method="_on_value_changed"]
