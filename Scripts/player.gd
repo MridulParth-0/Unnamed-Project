@@ -24,8 +24,10 @@ var floor_friction: float = 50.0
 var air_drag: float = 5.0
 var sprint_speed: float = 275.0
 var walk_speed: float = 175.0
-var SPEED: float = 150.0
-const JUMP: float = 285.0
+var SPEED: float 
+var JUMP: float 
+var high_jump : float = 350.0
+var low_jump : float = 285.0
 var fall_velocity: float = 0.0
 
 var attack_damage: float = 15.0
@@ -84,9 +86,11 @@ func _physics_process(delta: float) -> void:
 
     if is_sprinting:
         SPEED = move_toward(SPEED, sprint_speed, 5)
+        JUMP = high_jump
         if input_vector:
             stamina -= stamina_drain * delta
     else:
+        JUMP = low_jump
         SPEED = walk_speed
         stamina += stamina_regen * delta
 
