@@ -168,7 +168,6 @@ Audio_bus = "Music"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1622443447]
 stream = SubResource("AudioStreamMP3_2246s")
-autoplay = true
 bus = &"Music"
 parameters/looping = true
 

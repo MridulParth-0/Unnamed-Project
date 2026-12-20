@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dy4k8eeyf2xur" path="res://Assets/3/RunAttack2.png" id="10_fd4e3"]
 [ext_resource type="Texture2D" uid="uid://cpp6e56cmrb1u" path="res://Assets/3/WalkAttack1.png" id="12_qqcod"]
 [ext_resource type="Texture2D" uid="uid://dmknrkx1gbi5f" path="res://Assets/3/WalkAttack2.png" id="13_igrcy"]
+[ext_resource type="AudioStream" uid="uid://ciumbhcu1aly7" path="res://Assets/Sounds/freesound_community-walking-on-grass-slowly-28128.mp3" id="17_igrcy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jsob3"]
 atlas = ExtResource("2_7dp3o")
@@ -706,5 +707,8 @@ collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1727952055]
 shape = SubResource("RectangleShape2D_h4iuc")
+
+[node name="walk_sfx" type="AudioStreamPlayer2D" parent="." unique_id=150612219]
+stream = ExtResource("17_igrcy")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

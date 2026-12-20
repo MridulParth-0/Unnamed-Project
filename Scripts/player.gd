@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var health_bar: ProgressBar = $"../CanvasLayer/Health"
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_hitbox: Area2D = $AttackHitbox
+@onready var walk_sfx : AudioStreamPlayer2D = $walk_sfx
+
 
 var attack_stamina_cost: float = 15.0
 
@@ -97,10 +99,11 @@ func _physics_process(delta: float) -> void:
 	if input_vector:
 		velocity.x = input_vector * SPEED
 		_set_facing(1 if input_vector > 0 else -1)
-	elif is_on_floor():
-		velocity.x = move_toward(velocity.x, 0, floor_friction)
 	else:
-		velocity.x = move_toward(velocity.x, 0, air_drag)
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0, floor_friction)
+		else:
+			velocity.x = move_toward(velocity.x, 0, air_drag)
 
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = - JUMP
