@@ -7,7 +7,7 @@ extends CharacterBody2D
 @onready var walk_sfx : AudioStreamPlayer2D = $walk_sfx
 
 
-var attack_stamina_cost: float = 15.0
+@export var attack_stamina_cost: float = 15.0
 
 var max_health: float = 100.0
 var health: float = 100.0
@@ -19,8 +19,8 @@ var invuln_timer: float = 0.0
 
 var max_stamina: float = 100.0
 var stamina: float = 100.0
-var stamina_drain: float = 20.0
-var stamina_regen: float = 5.0
+@export var stamina_drain: float = 20.0
+@export var stamina_regen: float = 5.0
 
 var floor_friction: float = 50.0
 var air_drag: float = 5.0
@@ -32,7 +32,7 @@ var high_jump : float = 350.0
 var low_jump : float = 285.0
 var fall_velocity: float = 0.0
 
-var attack_damage: float = 15.0
+@export var attack_damage: float = 15.0
 const HIT_FRAME: int = 4
 var attack_hit_done: bool = false
 var facing: int = 1
@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 
 	invuln_timer = maxf(invuln_timer - delta, 0.0)
 
-	if Input.is_action_just_pressed("sprint") and stamina > 50 and is_on_floor():
+	if Input.is_action_just_pressed("sprint") and stamina > 50.0 and is_on_floor():
 		is_sprinting = true
 	if Input.is_action_just_released("sprint") or stamina <= 0:
 		is_sprinting = false

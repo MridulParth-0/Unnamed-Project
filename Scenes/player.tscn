@@ -687,6 +687,8 @@ size = Vector2(27.75, 15)
 
 [node name="Player" type="CharacterBody2D" unique_id=1805272081 groups=["player"]]
 script = ExtResource("1_v0iea")
+attack_stamina_cost = 10.0
+stamina_drain = 15.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711866888]
 position = Vector2(5.4146347, -23.414629)

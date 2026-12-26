@@ -285,7 +285,8 @@ floor_snap_length = 8.0
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=577571982]
 position = Vector2(0, 2)
 zoom = Vector2(1.5, 1.5)
-limit_bottom = 600
+limit_bottom = 800
+limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2006333630]

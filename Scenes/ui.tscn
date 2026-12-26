@@ -44,6 +44,24 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.532)
 
+[node name="options_back" type="Button" parent="." unique_id=1232136202]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 308.0
+offset_right = 360.0
+offset_bottom = 386.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.41568628, 0.20784314, 0.92156863, 1)
+theme_override_colors/font_hover_color = Color(0.41568628, 0.5647059, 0.92156863, 1)
+theme_override_fonts/font = ExtResource("1_jxero")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_apsbx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jxero")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eh62h")
+text = "Main"
+alignment = 0
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2007200360]
 layout_mode = 1
 anchors_preset = 4
@@ -81,7 +99,6 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_apsbx")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jxero")
 theme_override_styles/hover = SubResource("StyleBoxFlat_eh62h")
-toggle_mode = true
 text = "OPTIONS"
 alignment = 0
 
@@ -171,8 +188,8 @@ stream = SubResource("AudioStreamMP3_2246s")
 bus = &"Music"
 parameters/looping = true
 
+[connection signal="pressed" from="options_back" to="." method="_on_options_back_pressed"]
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
-[connection signal="toggled" from="VBoxContainer/Options" to="." method="_on_options_toggled"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="Options/music" to="Options/music" method="_on_value_changed"]

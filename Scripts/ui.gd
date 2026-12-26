@@ -1,18 +1,19 @@
 extends Control
 
-@onready var start : Button = $VBoxContainer/Start
+@onready var main_buttons : VBoxContainer = $VBoxContainer
 @onready var stats: CanvasLayer = $"../../CanvasLayer"
 @onready var tiles: TileMapLayer = $"../../Tiles"
-@onready var quit: Button = $VBoxContainer/Quit
 @onready var options: Panel = $Options
+@onready var options_back: Button = $options_back
+
 
 func _ready() -> void:
 	get_tree().paused = true
 	stats.hide()
 	tiles.hide()
-	start.visible = true
-	quit.visible = true
-	options.visible = false
+	main_buttons.show()
+	options.hide()
+	options_back.hide()
 	
 
 func _on_start_pressed() -> void:
@@ -20,11 +21,19 @@ func _on_start_pressed() -> void:
 	stats.show()
 	tiles.show()
 	hide()
+
 	
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
-func _on_options_toggled(toggled_on: bool) -> void:
-	start.visible = not toggled_on
-	quit.visible = not toggled_on
-	options.visible = toggled_on
+
+func _on_options_pressed() -> void:
+	main_buttons.hide()
+	options.show()
+	options_back.show()
+
+
+func _on_options_back_pressed() -> void:
+	options.hide()
+	main_buttons.show()
+	options_back.hide()
